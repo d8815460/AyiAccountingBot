@@ -1,0 +1,24 @@
+{
+  "name": "telegram-accounting-bot",
+  "version": "1.0.0",
+  "description": "Simple accounting Telegram bot using Back4App (Parse) as DB",
+  "main": "index.js",
+  "scripts": {
+      "start": "node index.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "dotenv": "^17.2.3",
+    "node-schedule": "^2.1.1",
+    "node-telegram-bot-api": "^0.66.0",
+    "parse": "^5.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.1",
+    "@types/node-telegram-bot-api": "^0.64.12",
+    "typescript": "^5.9.3"
+  }
+}
