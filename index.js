@@ -1,4 +1,5 @@
 require('dotenv').config();
+const http = require('http'); // 新增這行
 const TelegramBot = require('node-telegram-bot-api');
 const Parse = require('parse/node');
 
@@ -34,6 +35,17 @@ const bot = new TelegramBot(TG_BOT_TOKEN, { polling: true });
 
 console.log('✅ Telegram accounting bot started (polling)...');
 
+// === 啟動一個簡單 HTTP server，給 Back4App 健康檢查用 ===
+const PORT = process.env.PORT || 3000;
+
+const server = http.createServer((req, res) => {
+  res.writeHead(200, { 'Content-Type': 'text/plain' });
+  res.end('OK\n');
+});
+
+server.listen(PORT, () => {
+  console.log(`🌐 Health check server listening on port ${PORT}`);
+});
 
 // === 4. Helper: 取得或建立 User ===
 async function findOrCreateUser(from) {
